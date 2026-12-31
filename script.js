@@ -1,10 +1,12 @@
-
 const openBook = document.getElementById("openBook");
 const enterMemories = document.getElementById("enterMemories");
+const backToLetter = document.getElementById("backToLetter");
 
 const cover = document.getElementById("capa");
 const book = document.getElementById("livro");
+const intro = document.querySelector(".intro-page");
 const retrospective = document.getElementById("retrospectiva");
+const gallery = document.getElementById("galeria");
 
 // Abrir a capa do livro
 openBook.addEventListener("click", () => {
@@ -18,9 +20,48 @@ openBook.addEventListener("click", () => {
 
 // Entrar na retrospectiva
 enterMemories.addEventListener("click", () => {
+    intro.style.display = "none";
     retrospective.classList.add("visible");
 
-    enterMemories.textContent = "Nossa história continua 💚💜";
+    retrospective.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
 
-    enterMemories.disabled = true;
+// Criar botão para abrir a galeria
+const galleryButton = document.createElement("button");
+
+galleryButton.className = "gold-button";
+galleryButton.textContent = "Ver nossa galeria de memórias 💚💜";
+
+retrospective.appendChild(galleryButton);
+
+// Abrir galeria
+galleryButton.addEventListener("click", () => {
+    retrospective.style.display = "none";
+    gallery.classList.add("visible");
+
+    gallery.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+// Voltar para a carta
+backToLetter.addEventListener("click", () => {
+    gallery.classList.remove("visible");
+    retrospective.style.display = "block";
+
+    retrospective.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+// Ampliar fotografias ao tocar
+document.querySelectorAll(".photo-grid img").forEach((photo) => {
+    photo.addEventListener("click", () => {
+        window.open(photo.src, "_blank");
+    });
 });
