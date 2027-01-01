@@ -86,3 +86,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const telaSenha = document.getElementById("telaSenha");
+    const senhaInput = document.getElementById("senhaInput");
+    const entrarSenha = document.getElementById("entrarSenha");
+    const erroSenha = document.getElementById("erroSenha");
+
+    const senhaCorreta = "17022026";
+
+    entrarSenha.addEventListener("click", () => {
+
+        if (senhaInput.value === senhaCorreta) {
+
+            telaSenha.style.display = "none";
+
+        } else {
+
+            erroSenha.textContent = "Ops! Essa não é nossa data especial. 💚";
+            senhaInput.value = "";
+
+        }
+
+    });
+
+    senhaInput.addEventListener("keypress", (evento) => {
+
+        if (evento.key === "Enter") {
+            entrarSenha.click();
+        }
+
+    });
+
+});
