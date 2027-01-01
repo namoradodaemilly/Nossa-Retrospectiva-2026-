@@ -162,32 +162,34 @@ itens: [
 }
 ];
 
-// Monta o calendário
-const calendarContent = document.getElementById("calendarContent");
+document.addEventListener("DOMContentLoaded", () => {
 
-console.log("CALENDÁRIO JS CARREGOU!");
-console.log("Elemento encontrado:", calendarContent);
-console.log("Quantidade de meses:", mesesDoNossoAno.length);
+    const calendarContent = document.getElementById("calendarContent");
 
-if (!calendarContent) {
-    console.error("ERRO: calendarContent não foi encontrado no HTML!");
-} else {
+    if (!calendarContent) {
+        console.error("Elemento calendarContent não encontrado.");
+        return;
+    }
+
     calendarContent.innerHTML = "";
 
     mesesDoNossoAno.forEach((mes) => {
+
         const blocoMes = document.createElement("section");
         blocoMes.className = "calendar-month";
 
         const titulo = document.createElement("h3");
         titulo.textContent = mes.nome;
-        blocoMes.appendChild(titulo);
 
         const texto = document.createElement("p");
         texto.className = "calendar-month-intro";
         texto.textContent = mes.texto;
+
+        blocoMes.appendChild(titulo);
         blocoMes.appendChild(texto);
 
         mes.itens.forEach(([arquivo, legenda]) => {
+
             const lembranca = document.createElement("div");
             lembranca.className = "calendar-memory";
 
@@ -197,6 +199,7 @@ if (!calendarContent) {
             let midia;
 
             if (["mp4", "webm", "ogg"].includes(extensao)) {
+
                 midia = document.createElement("video");
                 midia.controls = true;
                 midia.playsInline = true;
@@ -207,11 +210,14 @@ if (!calendarContent) {
                 fonte.type = "video/" + extensao;
 
                 midia.appendChild(fonte);
+
             } else {
+
                 midia = document.createElement("img");
                 midia.src = caminho;
                 midia.alt = "Lembrança de " + mes.nome;
                 midia.loading = "lazy";
+
             }
 
             const legendaElemento = document.createElement("p");
@@ -221,10 +227,13 @@ if (!calendarContent) {
             lembranca.appendChild(legendaElemento);
 
             blocoMes.appendChild(lembranca);
+
         });
 
         calendarContent.appendChild(blocoMes);
+
     });
 
-    console.log("TODOS OS MESES FORAM CRIADOS!");
-}
+    console.log("Calendário carregado:", mesesDoNossoAno.length, "meses.");
+
+});
