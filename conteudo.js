@@ -39,20 +39,19 @@ document.addEventListener("DOMContentLoaded", () => {
                         nome: "Miragem - Brocasito",
                         arquivo: "Miragem.mp3",
                         descricao: "Você me fez viciar novamente em brocasito e essas foram as músicas que combinaram com agente na minha visao."
-                    },
-                    {
-                        nome: "Pensamentos Intrusivos - Ebony",
-                        arquivo: "EBONY.mp3"
-                    },
-                    {
-                        nome: "EBONY - Hentai (Prod. Leo Justi) [Videoclipe Oficial]",
-                        arquivo: "EBONY.mp3"
-                    },
-                    {
-                        nome: "MC LULLU, DJ BANZIN e DJ KIRIN – HENTAI",
-                        arquivo: "EBONY.mp3",
-                        descricao: "Essas músicas que você para eu escutar me traumatizaram akakakakakak."
-                    },
+                    },{
+    nome: "Pensamentos Intrusivos - Ebony",
+    arquivo: "EBONY.mp3",
+},
+{
+    nome: "EBONY - Hentai (Prod. Leo Justi) [Videoclipe Oficial]",
+    arquivo: "Ebonyhentai.mp3",
+},
+{
+    nome: "MC LULLU, DJ BANZIN e DJ KIRIN – HENTAI",
+    arquivo: "MCLULLU.mp3",
+    descricao: "Essas músicas que você para eu escutar me traumatizaram akakakakakak."
+},
                     {
                         nome: "Deusa - VENERE VAI VENUS",
                         arquivo: "Deusa.mp3"
@@ -202,11 +201,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     audio.addEventListener("loadedmetadata", atualizarTempo);
 
                     audio.addEventListener("ended", () => {
-                        botao.textContent = "▶";
-                        progresso.value = "0";
-                        audio.currentTime = 0;
-                        atualizarTempo();
-                    });
+    botao.textContent = "▶";
+    progresso.value = "0";
+    audio.currentTime = 0;
+
+    if (audioTocando === audio) {
+        audioTocando = null;
+    }
+
+    atualizarTempo();
+});
 
                     progresso.addEventListener("input", () => {
                         if (Number.isFinite(audio.duration) && audio.duration > 0) {
