@@ -1,14 +1,19 @@
+
 const openBook = document.getElementById("openBook");
 const enterMemories = document.getElementById("enterMemories");
-const backToLetter = document.getElementById("backToLetter");
 
 const cover = document.getElementById("capa");
 const book = document.getElementById("livro");
 const intro = document.querySelector(".intro-page");
+
 const retrospective = document.getElementById("retrospectiva");
 const gallery = document.getElementById("galeria");
+const calendar = document.getElementById("calendario");
 
-// Abrir a capa do livro
+const backToLetter = document.getElementById("backToLetter");
+const backToGallery = document.getElementById("backToGallery");
+
+// Abrir o livro
 openBook.addEventListener("click", () => {
     cover.classList.add("opening");
 
@@ -29,7 +34,7 @@ enterMemories.addEventListener("click", () => {
     });
 });
 
-// Criar botão para abrir a galeria
+// Botão para abrir a galeria
 const galleryButton = document.createElement("button");
 
 galleryButton.className = "gold-button";
@@ -40,6 +45,36 @@ retrospective.appendChild(galleryButton);
 // Abrir galeria
 galleryButton.addEventListener("click", () => {
     retrospective.style.display = "none";
+    gallery.classList.add("visible");
+
+    gallery.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+// Botão para abrir o calendário
+const calendarButton = document.createElement("button");
+
+calendarButton.className = "gold-button";
+calendarButton.textContent = "Reviver nosso ano mês por mês 💚💜";
+
+gallery.appendChild(calendarButton);
+
+// Abrir calendário
+calendarButton.addEventListener("click", () => {
+    gallery.classList.remove("visible");
+    calendar.classList.add("visible");
+
+    calendar.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+// Voltar para a galeria
+backToGallery.addEventListener("click", () => {
+    calendar.classList.remove("visible");
     gallery.classList.add("visible");
 
     gallery.scrollIntoView({
@@ -59,9 +94,16 @@ backToLetter.addEventListener("click", () => {
     });
 });
 
-// Ampliar fotografias ao tocar
+// Ampliar fotografias da galeria
 document.querySelectorAll(".photo-grid img").forEach((photo) => {
     photo.addEventListener("click", () => {
         window.open(photo.src, "_blank");
     });
+});
+
+// Ampliar fotografias do calendário
+document.addEventListener("click", (event) => {
+    if (event.target.matches(".calendar-memory img")) {
+        window.open(event.target.src, "_blank");
+    }
 });
