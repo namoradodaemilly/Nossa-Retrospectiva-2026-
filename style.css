@@ -575,3 +575,37 @@ button {
     line-height: 1.9;
     text-align: justify;
 }
+
+/* ==========================================
+   CORREÇÕES DAS ANIMAÇÕES E INTERAÇÕES
+========================================== */
+
+/* ANIMAÇÃO DE ABERTURA DA CAPA */
+#capa.opening {
+    transform: rotateY(-110deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ANIMAÇÃO DE ENTRADA DAS PÁGINAS */
+@keyframes revealPage {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MENSAGEM FINAL ESCONDIDA */
+.mensagem-escondida {
+    display: none;
+}
+
+/* MENSAGEM FINAL REVELADA */
+.mensagem-escondida.aberta {
+    display: block;
+}
