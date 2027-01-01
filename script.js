@@ -88,6 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const telaSenha = document.getElementById("telaSenha");
@@ -95,29 +97,46 @@ document.addEventListener("DOMContentLoaded", () => {
     const entrarSenha = document.getElementById("entrarSenha");
     const erroSenha = document.getElementById("erroSenha");
 
+    if (!telaSenha || !senhaInput || !entrarSenha || !erroSenha) {
+        console.error("Elementos da tela de senha não encontrados.");
+        return;
+    }
+
     const senhaCorreta = "17022026";
 
-    entrarSenha.addEventListener("click", () => {
+    if (sessionStorage.getItem("nossoCantinhoLiberado") === "sim") {
+        telaSenha.style.display = "none";
+    }
+
+    function verificarSenha() {
 
         if (senhaInput.value === senhaCorreta) {
 
-            telaSenha.style.display = "none";
+            sessionStorage.setItem("nossoCantinhoLiberado", "sim");
+
+            telaSenha.classList.add("senha-saindo");
+
+            setTimeout(() => {
+                telaSenha.style.display = "none";
+            }, 700);
 
         } else {
 
-            erroSenha.textContent = "Ops! Essa não é nossa data especial. 💚";
+            erroSenha.textContent = "Senha incorreta, meu amor! Tenta novamente. 💚💜";
+
             senhaInput.value = "";
+            senhaInput.focus();
 
         }
 
-    });
+    }
+
+    entrarSenha.addEventListener("click", verificarSenha);
 
     senhaInput.addEventListener("keypress", (evento) => {
-
         if (evento.key === "Enter") {
-            entrarSenha.click();
+            verificarSenha();
         }
-
     });
 
 });
