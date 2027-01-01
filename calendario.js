@@ -267,8 +267,3 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-        
-
-    console.log("Calendário carregado:", mesesDoNossoAno.length, "meses.");
-
-});
