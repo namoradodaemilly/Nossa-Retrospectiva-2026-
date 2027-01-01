@@ -475,3 +475,7 @@ body {
 .gallery-page.visible {
     display: block;
 }
+
+[hidden] {
+    display: none !important;
+}
