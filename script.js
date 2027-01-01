@@ -11,6 +11,8 @@ const gallery = document.getElementById("galeria");
 const calendar = document.getElementById("calendario");
 
 const backToLetter = document.getElementById("backToLetter");
+const backToGallery = document.getElementById("backToGallery");
+const openCalendar = document.getElementById("openCalendar");
 
 // Abrir o livro
 openBook.addEventListener("click", () => {
@@ -33,9 +35,27 @@ enterMemories.addEventListener("click", () => {
     });
 });
 
-// Abrir calendário
-const openCalendar = document.getElementById("openCalendar");
+// Criar botão para abrir a galeria
+const galleryButton = document.createElement("button");
 
+galleryButton.className = "gold-button";
+galleryButton.textContent = "Ver nossa galeria de memórias 💚💜";
+
+retrospective.appendChild(galleryButton);
+
+// Abrir galeria
+galleryButton.addEventListener("click", () => {
+    retrospective.style.display = "none";
+    gallery.style.display = "block";
+    gallery.classList.add("visible");
+
+    gallery.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+// Abrir calendário
 openCalendar.addEventListener("click", () => {
     gallery.style.display = "none";
     calendar.style.display = "block";
@@ -47,10 +67,27 @@ openCalendar.addEventListener("click", () => {
     });
 });
 
+// Voltar para a galeria
+backToGallery.addEventListener("click", () => {
+    calendar.style.display = "none";
+    calendar.classList.remove("visible");
+
+    gallery.style.display = "block";
+    gallery.classList.add("visible");
+
+    gallery.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
 // Voltar para a carta
 backToLetter.addEventListener("click", () => {
+    gallery.style.display = "none";
     gallery.classList.remove("visible");
+
     retrospective.style.display = "block";
+    retrospective.classList.add("visible");
 
     retrospective.scrollIntoView({
         behavior: "smooth",
