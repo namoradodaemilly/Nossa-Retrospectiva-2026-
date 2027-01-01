@@ -8,19 +8,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const paginas = document.querySelectorAll(".book-pages .page");
 
     // Abrir o livro
-    botaoAbrir.addEventListener("click", () => {
+    if (botaoAbrir && capa && livro) {
+        botaoAbrir.addEventListener("click", () => {
 
-        capa.classList.add("opening");
+            capa.classList.add("opening");
 
-        setTimeout(() => {
-            capa.style.display = "none";
-            livro.style.display = "block";
+            setTimeout(() => {
+                capa.style.display = "none";
+                livro.style.display = "block";
 
-            mostrarPagina("introducao");
+                mostrarPagina("introducao");
 
-        }, 1100);
+            }, 1100);
 
-    });
+        });
+    }
 
     // Navegação entre capítulos
     function mostrarPagina(id) {
@@ -47,9 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         botao.addEventListener("click", () => {
 
-            const destino = botao.dataset.page;
-
-            mostrarPagina(destino);
+            mostrarPagina(botao.dataset.page);
 
         });
 
@@ -80,9 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".photo-grid img").forEach(foto => {
 
         foto.addEventListener("click", () => {
-
             window.open(foto.src, "_blank");
-
         });
 
     });
@@ -91,9 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("click", event => {
 
         if (event.target.matches(".calendar-memory img")) {
-
             window.open(event.target.src, "_blank");
-
         }
 
     });
