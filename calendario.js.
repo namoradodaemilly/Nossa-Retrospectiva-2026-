@@ -220,15 +220,3 @@ if (calendarContent) {
         calendarContent.appendChild(blocoMes);
     });
 }
-
-
-// NAVEGAÇÃO DO CALENDÁRIO
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const galleryPage = document.getElementById("galeria");
-    const calendarPage = document.getElementById("calendario");
-    const openCalendarButton = document.getElementById("openCalendar");
-    const backToGallery = document.getElementById("backToGallery");
-
-    
