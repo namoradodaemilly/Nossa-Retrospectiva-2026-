@@ -221,50 +221,44 @@ if (calendarContent) {
     });
 }
 
-// Botão para abrir o calendário a partir da galeria
-const galleryPage = document.getElementById("galeria");
-const calendarPage = document.getElementById("calendario");
-const openCalendarButton = document.createElement("button");
 
-openCalendarButton.className = "gold-button";
-openCalendarButton.textContent = "Reviver nosso ano mês por mês 💚💜";
+// NAVEGAÇÃO DO CALENDÁRIO
 
-if (galleryPage) {
-    const backButton = document.getElementById("backToLetter");
-    if (backButton) {
-        backButton.insertAdjacentElement("beforebegin", openCalendarButton);
-    } else {
-        galleryPage.appendChild(openCalendarButton);
-    }
-}
+document.addEventListener("DOMContentLoaded", () => {
 
-openCalendarButton.addEventListener("click", () => {
-    galleryPage.classList.remove("visible");
-    galleryPage.style.display = "none";
+    const galleryPage = document.getElementById("galeria");
+    const calendarPage = document.getElementById("calendario");
+    const openCalendarButton = document.getElementById("openCalendar");
+    const backToGallery = document.getElementById("backToGallery");
 
-    calendarPage.classList.add("visible");
-    calendarPage.style.display = "block";
+    // Abrir calendário
+    if (openCalendarButton) {
+        openCalendarButton.addEventListener("click", () => {
 
-    calendarPage.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-});
+            galleryPage.classList.remove("visible");
+            calendarPage.classList.add("visible");
 
-// Voltar do calendário para a galeria
-const backToGallery = document.getElementById("backToGallery");
+            calendarPage.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
 
-if (backToGallery) {
-    backToGallery.addEventListener("click", () => {
-        calendarPage.classList.remove("visible");
-        calendarPage.style.display = "none";
-
-        galleryPage.style.display = "block";
-        galleryPage.classList.add("visible");
-
-        galleryPage.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
         });
-    });
-}
+    }
+
+    // Voltar para galeria
+    if (backToGallery) {
+        backToGallery.addEventListener("click", () => {
+
+            calendarPage.classList.remove("visible");
+            galleryPage.classList.add("visible");
+
+            galleryPage.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+    }
+
+});
