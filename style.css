@@ -559,3 +559,31 @@ img:focus-visible {
         transition-duration: .01ms !important;
     }
 }
+
+/* CONTEÚDO DAS MÚSICAS */
+
+.music-name {
+    font-weight: 700;
+    color: #60416f;
+    margin-top: 18px;
+}
+
+.music-description {
+    font-style: italic;
+    margin: 5px 0 12px;
+}
+
+/* TEXTOS DO FUTURO */
+
+#futuroConteudo p {
+    margin-bottom: 22px;
+    text-indent: 25px;
+}
+
+/* MENSAGEM FINAL */
+
+#mensagemFinal {
+    white-space: pre-line;
+    line-height: 1.9;
+    text-align: justify;
+}
