@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     },
                     {
                         nome: "Peraí - Jean Paulo Campos",
-                        arquivo: null,
+                        arquivo: "Perai.mp3",
                         descricao: "A essa aqui é uma clássica, foi oque fez agente se interligar mais hihihihihihi."
                     },
                     {
