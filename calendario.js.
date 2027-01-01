@@ -165,9 +165,14 @@ itens: [
 // Monta o calendário
 const calendarContent = document.getElementById("calendarContent");
 
-if (calendarContent) {
+console.log("CALENDÁRIO JS CARREGOU!");
+console.log("Elemento encontrado:", calendarContent);
+console.log("Quantidade de meses:", mesesDoNossoAno.length);
 
-console.log("COMEÇANDO A CRIAR OS MESES!");
+if (!calendarContent) {
+    console.error("ERRO: calendarContent não foi encontrado no HTML!");
+} else {
+    calendarContent.innerHTML = "";
 
     mesesDoNossoAno.forEach((mes) => {
         const blocoMes = document.createElement("section");
@@ -199,7 +204,8 @@ console.log("COMEÇANDO A CRIAR OS MESES!");
 
                 const fonte = document.createElement("source");
                 fonte.src = caminho;
-                fonte.type = extensao === "mp4" ? "video/mp4" : "video/" + extensao;
+                fonte.type = "video/" + extensao;
+
                 midia.appendChild(fonte);
             } else {
                 midia = document.createElement("img");
@@ -213,17 +219,12 @@ console.log("COMEÇANDO A CRIAR OS MESES!");
 
             lembranca.appendChild(midia);
             lembranca.appendChild(legendaElemento);
-            blocoMes.appendChild(lembranca);
 
-            const separador = document.createElement("hr");
-            separador.className = "calendar-divider";
-            blocoMes.appendChild(separador);
+            blocoMes.appendChild(lembranca);
         });
 
         calendarContent.appendChild(blocoMes);
     });
-}
 
-console.log("CALENDÁRIO JS CARREGOU!");
-console.log("Elemento encontrado:", calendarContent);
-console.log("Quantidade de meses:", mesesDoNossoAno.length);
+    console.log("TODOS OS MESES FORAM CRIADOS!");
+}
