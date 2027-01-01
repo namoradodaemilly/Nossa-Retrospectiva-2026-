@@ -319,104 +319,91 @@ button {
     font-size: 19px;
 }
 
-.calendar-memory {
-    margin: 25px auto;
-    max-width: 620px;
-    text-align: center;
-}
 
-.calendar-memory img,
-.calendar-memory video {
-    display: block;
+
+/* ========================================
+   AGRUPAMENTO DE FOTOS E LEGENDAS
+======================================== */
+
+.calendar-memory {
+    margin: 30px auto;
     width: 100%;
-    max-height: 480px;
-    object-fit: contain;
+    max-width: 700px;
+    text-align: center;
+    padding: 15px;
+    background: #fff9ed80;
+    border: 1px solid #b69a6b;
     border-radius: 12px;
-    background: #0001;
     box-shadow: 0 4px 14px #0002;
 }
 
-.calendar-memory img {
-    cursor: pointer;
+/* Grupo de fotografias */
+
+.calendar-memory-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
 }
+
+/* Imagens e vídeos */
+
+.calendar-memory-photos img,
+.calendar-memory-photos video {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #0001;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.calendar-memory-photos img {
+    cursor: pointer;
+    transition: transform .25s ease;
+}
+
+.calendar-memory-photos img:hover {
+    transform: scale(1.03);
+}
+
+/* Legenda compartilhada */
 
 .calendar-memory p {
-    margin: 12px 4px 0;
-    line-height: 1.7;
-    font-size: 18px;
-    white-space: pre-line;
-}
-
-/* ========================================
-   MÚSICAS
-======================================== */
-
-.music-item {
-    margin: 25px 0;
-    padding: 20px;
-    background: #fff9ed80;
-    border: 1px solid #b69a6b;
-    border-radius: 10px;
-    text-align: left;
-}
-
-.music-item h3 {
-    color: var(--verde);
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.music-item p {
+    margin: 18px 5px 5px;
     font-size: 19px;
-    line-height: 1.6;
+    line-height: 1.7;
+    white-space: pre-line;
+    text-align: center;
 }
 
-/* ========================================
-   MENSAGEM FINAL
-======================================== */
+/* Celulares */
 
-.mensagem-escondida {
-    display: none;
-    margin-top: 30px;
-}
-
-.mensagem-escondida.aberta {
-    display: block;
-    animation: revealPage .8s ease both;
-}
-
-/* ========================================
-   ANIMAÇÕES
-======================================== */
-
-.book-cover.opening {
-    transform: rotateY(-110deg);
-    opacity: 0;
-    pointer-events: none;
-}
-
-@keyframes revealPage {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
+@media (max-width: 600px) {
+    .calendar-memory {
+        padding: 10px;
+        margin: 22px auto;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .calendar-memory-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .calendar-memory-photos img,
+    .calendar-memory-photos video {
+        max-height: 350px;
+    }
+
+    .calendar-memory p {
+        font-size: 17px;
     }
 }
 
-/* ========================================
-   ACESSIBILIDADE
-======================================== */
 
-button:focus-visible,
-img:focus-visible {
-    outline: 3px solid var(--dourado);
-    outline-offset: 4px;
-}
-
+    
 /* ========================================
    RESPONSIVIDADE - CELULAR
 ======================================== */
@@ -513,6 +500,7 @@ img:focus-visible {
         padding: 15px;
     }
 }
+
 
 /* ========================================
    CELULARES MUITO PEQUENOS
