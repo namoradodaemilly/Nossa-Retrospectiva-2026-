@@ -162,6 +162,7 @@ itens: [
 }
 ];
 
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const calendarContent = document.getElementById("calendarContent");
@@ -188,47 +189,83 @@ document.addEventListener("DOMContentLoaded", () => {
         blocoMes.appendChild(titulo);
         blocoMes.appendChild(texto);
 
+        // Agrupa automaticamente as fotos com legendas iguais
+        const grupos = new Map();
+
         mes.itens.forEach(([arquivo, legenda]) => {
+
+            if (!grupos.has(legenda)) {
+                grupos.set(legenda, []);
+            }
+
+            grupos.get(legenda).push(arquivo);
+
+        });
+
+        // Cria os grupos de lembranças
+        grupos.forEach((arquivos, legenda) => {
 
             const lembranca = document.createElement("div");
             lembranca.className = "calendar-memory";
 
-            const caminho = "imagens/imagens/" + arquivo;
-            const extensao = arquivo.split(".").pop().toLowerCase();
+            const galeria = document.createElement("div");
+            galeria.className = "calendar-memory-photos";
 
-            let midia;
+            arquivos.forEach((arquivo) => {
 
-            if (["mp4", "webm", "ogg"].includes(extensao)) {
+                const caminho = "imagens/imagens/" + arquivo;
+                const extensao = arquivo.split(".").pop().toLowerCase();
 
-                midia = document.createElement("video");
-                midia.controls = true;
-                midia.playsInline = true;
-                midia.preload = "metadata";
+                let midia;
 
-                const fonte = document.createElement("source");
-                fonte.src = caminho;
-                fonte.type = "video/" + extensao;
+                if (["mp4", "webm", "ogg"].includes(extensao)) {
 
-                midia.appendChild(fonte);
+                    midia = document.createElement("video");
+                    midia.controls = true;
+                    midia.playsInline = true;
+                    midia.preload = "metadata";
 
-            } else {
+                    const fonte = document.createElement("source");
+                    fonte.src = caminho;
+                    fonte.type = "video/" + extensao;
 
-                midia = document.createElement("img");
-                midia.src = caminho;
-                midia.alt = "Lembrança de " + mes.nome;
-                midia.loading = "lazy";
+                    midia.appendChild(fonte);
 
-            }
+                } else {
+
+                    midia = document.createElement("img");
+                    midia.src = caminho;
+                    midia.alt = "Lembrança de " + mes.nome;
+                    midia.loading = "lazy";
+
+                }
+
+                galeria.appendChild(midia);
+
+            });
 
             const legendaElemento = document.createElement("p");
             legendaElemento.textContent = legenda;
 
-            lembranca.appendChild(midia);
+            lembranca.appendChild(galeria);
             lembranca.appendChild(legendaElemento);
 
             blocoMes.appendChild(lembranca);
 
         });
+
+        calendarContent.appendChild(blocoMes);
+
+    });
+
+    console.log(
+        "Calendário carregado:",
+        mesesDoNossoAno.length,
+        "meses."
+    );
+
+});
+
 
         calendarContent.appendChild(blocoMes);
 
