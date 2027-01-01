@@ -33,20 +33,15 @@ enterMemories.addEventListener("click", () => {
     });
 });
 
-// Botão para abrir a galeria
-const galleryButton = document.createElement("button");
+// Abrir calendário
+const openCalendar = document.getElementById("openCalendar");
 
-galleryButton.className = "gold-button";
-galleryButton.textContent = "Ver nossa galeria de memórias 💚💜";
+openCalendar.addEventListener("click", () => {
+    gallery.style.display = "none";
+    calendar.style.display = "block";
+    calendar.classList.add("visible");
 
-retrospective.appendChild(galleryButton);
-
-// Abrir galeria
-galleryButton.addEventListener("click", () => {
-    retrospective.style.display = "none";
-    gallery.classList.add("visible");
-
-    gallery.scrollIntoView({
+    calendar.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
