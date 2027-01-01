@@ -369,3 +369,95 @@ body {
         font-size: 23px;
     }
 }
+
+/* ===== CALENDÁRIO DE MEMÓRIAS ===== */
+
+.calendar-page {
+    display: none;
+}
+
+.calendar-page.visible {
+    display: block;
+}
+
+.calendar-month {
+    margin: 35px 0;
+    padding: 24px 18px;
+    border: 1px solid rgba(173, 135, 65, 0.45);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 5px 18px rgba(40, 30, 15, 0.08);
+}
+
+.calendar-month h3 {
+    color: #245b45;
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 0 0 15px;
+}
+
+.calendar-month-intro {
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+.calendar-memory {
+    margin: 25px auto;
+    max-width: 620px;
+    text-align: center;
+}
+
+.calendar-memory img,
+.calendar-memory video {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
+}
+
+.calendar-memory p {
+    margin: 12px 4px 0;
+    line-height: 1.7;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.calendar-divider {
+    width: 65%;
+    margin: 28px auto;
+    border: 0;
+    border-top: 1px solid rgba(120, 91, 45, 0.3);
+}
+
+.calendar-end {
+    text-align: center;
+    line-height: 1.8;
+    margin: 30px 0;
+    color: #245b45;
+    font-family: Georgia, serif;
+}
+
+@media (max-width: 600px) {
+    .calendar-month {
+        padding: 18px 12px;
+        margin: 24px 0;
+    }
+
+    .calendar-month h3 {
+        font-size: 1.55rem;
+    }
+
+    .calendar-memory img,
+    .calendar-memory video {
+        max-height: 380px;
+    }
+
+    .calendar-memory p {
+        font-size: 0.95rem;
+    }
+}
