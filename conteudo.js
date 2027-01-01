@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // ================================
@@ -14,51 +13,65 @@ document.addEventListener("DOMContentLoaded", () => {
                 titulo: "Músicas nossas que fizeram parte desse ano",
                 musicas: [
                     {
-                        nome: "Verão FP - do Trem Bala",
+                        nome: "Verão - FP do Trem Bala",
+                        arquivo: "Verao.mp3",
                         descricao: "Agente sempre cantava essa música dunada akakakak."
                     },
                     {
                         nome: "Peraí - Jean Paulo Campos",
+                        arquivo: null,
                         descricao: "A essa aqui é uma clássica, foi oque fez agente se interligar mais hihihihihihi."
                     },
                     {
                         nome: "Aliança - Tribalistas",
+                        arquivo: "Aliança.mp3",
                         descricao: "A música que você disse que colocaria no nosso casamento💚💜💍."
                     },
                     {
-                        nome: "Algumas Perguntas - Brocasito"
+                        nome: "Algumas Perguntas - Brocasito",
+                        arquivo: "Algumasperguntas.mp3"
                     },
                     {
-                        nome: "Savage - Brocasito"
+                        nome: "Savage - Brocasito",
+                        arquivo: "Savage.mp3"
                     },
                     {
                         nome: "Miragem - Brocasito",
+                        arquivo: "Miragem.mp3",
                         descricao: "Você me fez viciar novamente em brocasito e essas foram as músicas que combinaram com agente na minha visao."
                     },
                     {
-                        nome: "Pensamentos Intrusivos - Ebony"
+                        nome: "Pensamentos Intrusivos - Ebony",
+                        arquivo: "EBONY.mp3"
                     },
                     {
-                        nome: "EBONY - Hentai (Prod. Leo Justi) [Videoclipe Oficial]"
+                        nome: "EBONY - Hentai (Prod. Leo Justi) [Videoclipe Oficial]",
+                        arquivo: "EBONY.mp3"
                     },
                     {
-                        nome: "MC LULLU, DJ BANZIN e DJ KIRIN – HENTAI (Lyric) - APROVEITA QUE EU SOU ATRIZ PORNO",
+                        nome: "MC LULLU, DJ BANZIN e DJ KIRIN – HENTAI",
+                        arquivo: "EBONY.mp3",
                         descricao: "Essas músicas que você para eu escutar me traumatizaram akakakakakak."
                     },
                     {
-                        nome: "Deusa - VENERE VAI VENUS"
+                        nome: "Deusa - VENERE VAI VENUS",
+                        arquivo: "Deusa.mp3"
                     },
                     {
-                        nome: "Ciumes - VENERE VAI VENUS"
+                        nome: "Ciumes - VENERE VAI VENUS",
+                        arquivo: "Ciumes.mp3"
                     },
                     {
-                        nome: "Chalé - Em Alaska kamaitachi"
+                        nome: "Chalé - Em Alaska kamaitachi",
+                        arquivo: "Chale.mp3"
                     },
                     {
-                        nome: "Poderia dizer te amo, mas... - VMZ"
+                        nome: "Poderia dizer te amo, mas... - VMZ",
+                        arquivo: "VMZ.mp3"
                     },
                     {
-                        nome: "Quando vai morar? - Sotam"
+                        nome: "Quando vai morar? - Sotam",
+                        arquivo: "Quandovaimorar.mp3"
                     }
                 ]
             },
@@ -66,18 +79,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 titulo: "Algumas músicas que ti dedico 💜",
                 musicas: [
                     {
-                        nome: "Giz - Sotam"
+                        nome: "Giz - Sotam",
+                        arquivo: "Giz.mp3"
                     },
                     {
-                        nome: "Céu Laranja (part. Rob, Felipe Phyre e Matheus Muniz) - Sotam"
+                        nome: "Céu Laranja - Sotam",
+                        arquivo: "Ceularanja.mp3"
                     },
                     {
                         nome: "Foi assim - Sotam",
+                        arquivo: "Foiassim.mp3",
                         descricao: "Essas foram as músicas que cantamos numa madrugada fria e quente ao mesmo tempo👩🏻‍❤️‍👨🏽"
                     }
                 ]
             }
         ];
+
+        let audioTocando = null;
 
         categorias.forEach(categoria => {
 
@@ -90,18 +108,137 @@ document.addEventListener("DOMContentLoaded", () => {
 
             categoria.musicas.forEach(musica => {
 
-                const nome = document.createElement("p");
-                nome.className = "music-name";
-                nome.textContent = "♫ " + musica.nome;
+                const cartao = document.createElement("div");
+                cartao.className = "music-card";
 
-                bloco.appendChild(nome);
+                const nome = document.createElement("h4");
+                nome.className = "music-name";
+                nome.textContent = musica.nome;
+
+                cartao.appendChild(nome);
+
+                if (musica.arquivo) {
+
+                    const audio = document.createElement("audio");
+                    audio.src = "musica/" + musica.arquivo;
+                    audio.preload = "metadata";
+
+                    const controles = document.createElement("div");
+                    controles.className = "music-player";
+
+                    const botao = document.createElement("button");
+                    botao.className = "music-play-button";
+                    botao.textContent = "▶";
+                    botao.type = "button";
+                    botao.setAttribute("aria-label", "Tocar música");
+
+                    const progresso = document.createElement("input");
+                    progresso.className = "music-progress";
+                    progresso.type = "range";
+                    progresso.min = "0";
+                    progresso.max = "1000";
+                    progresso.value = "0";
+                    progresso.setAttribute("aria-label", "Progresso da música");
+
+                    const tempo = document.createElement("span");
+                    tempo.className = "music-time";
+                    tempo.textContent = "0:00 / 0:00";
+
+                    function formatarTempo(segundos) {
+                        if (!Number.isFinite(segundos)) return "0:00";
+
+                        const minutos = Math.floor(segundos / 60);
+                        const segundosRestantes = Math.floor(segundos % 60);
+
+                        return minutos + ":" + String(segundosRestantes).padStart(2, "0");
+                    }
+
+                    function atualizarTempo() {
+                        tempo.textContent =
+                            formatarTempo(audio.currentTime) +
+                            " / " +
+                            formatarTempo(audio.duration);
+
+                        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                            progresso.value = String(
+                                (audio.currentTime / audio.duration) * 1000
+                            );
+                        } else {
+                            progresso.value = "0";
+                        }
+                    }
+
+                    botao.addEventListener("click", () => {
+
+                        if (audio.paused) {
+
+                            if (audioTocando && audioTocando !== audio) {
+                                audioTocando.pause();
+                            }
+
+                            audio.play().catch(() => {
+                                botao.textContent = "▶";
+                                console.error("Não foi possível tocar:", musica.nome);
+                            });
+
+                        } else {
+                            audio.pause();
+                        }
+
+                    });
+
+                    audio.addEventListener("play", () => {
+                        audioTocando = audio;
+                        botao.textContent = "Ⅱ";
+                        botao.setAttribute("aria-label", "Pausar música");
+                    });
+
+                    audio.addEventListener("pause", () => {
+                        botao.textContent = "▶";
+                        botao.setAttribute("aria-label", "Tocar música");
+                    });
+
+                    audio.addEventListener("timeupdate", atualizarTempo);
+                    audio.addEventListener("loadedmetadata", atualizarTempo);
+
+                    audio.addEventListener("ended", () => {
+                        botao.textContent = "▶";
+                        progresso.value = "0";
+                        audio.currentTime = 0;
+                        atualizarTempo();
+                    });
+
+                    progresso.addEventListener("input", () => {
+                        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                            audio.currentTime =
+                                (Number(progresso.value) / 1000) * audio.duration;
+                        }
+                    });
+
+                    controles.appendChild(botao);
+                    controles.appendChild(progresso);
+                    controles.appendChild(tempo);
+
+                    cartao.appendChild(audio);
+                    cartao.appendChild(controles);
+
+                } else {
+
+                    const aviso = document.createElement("p");
+                    aviso.className = "music-missing";
+                    aviso.textContent = "🎵 O arquivo dessa música ainda precisa ser adicionado.";
+                    cartao.appendChild(aviso);
+
+                }
 
                 if (musica.descricao) {
                     const descricao = document.createElement("p");
                     descricao.className = "music-description";
                     descricao.textContent = musica.descricao;
-                    bloco.appendChild(descricao);
+                    cartao.appendChild(descricao);
                 }
+
+                bloco.appendChild(cartao);
 
             });
 
