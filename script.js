@@ -1,3 +1,4 @@
+
 const openBook = document.getElementById("openBook");
 const enterMemories = document.getElementById("enterMemories");
 
@@ -10,7 +11,6 @@ const gallery = document.getElementById("galeria");
 const calendar = document.getElementById("calendario");
 
 const backToLetter = document.getElementById("backToLetter");
-const backToGallery = document.getElementById("backToGallery");
 
 // Abrir o livro
 openBook.addEventListener("click", () => {
@@ -44,36 +44,6 @@ retrospective.appendChild(galleryButton);
 // Abrir galeria
 galleryButton.addEventListener("click", () => {
     retrospective.style.display = "none";
-    gallery.classList.add("visible");
-
-    gallery.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-});
-
-// Botão para abrir o calendário
-const calendarButton = document.createElement("button");
-
-calendarButton.className = "gold-button";
-calendarButton.textContent = "Reviver nosso ano mês por mês 💚💜";
-
-gallery.appendChild(calendarButton);
-
-// Abrir calendário
-calendarButton.addEventListener("click", () => {
-    gallery.classList.remove("visible");
-    calendar.classList.add("visible");
-
-    calendar.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-});
-
-// Voltar para a galeria
-backToGallery.addEventListener("click", () => {
-    calendar.classList.remove("visible");
     gallery.classList.add("visible");
 
     gallery.scrollIntoView({
