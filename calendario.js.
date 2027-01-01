@@ -231,34 +231,4 @@ document.addEventListener("DOMContentLoaded", () => {
     const openCalendarButton = document.getElementById("openCalendar");
     const backToGallery = document.getElementById("backToGallery");
 
-    // Abrir calendário
-    if (openCalendarButton) {
-        openCalendarButton.addEventListener("click", () => {
-
-            galleryPage.classList.remove("visible");
-            calendarPage.classList.add("visible");
-
-            calendarPage.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        });
-    }
-
-    // Voltar para galeria
-    if (backToGallery) {
-        backToGallery.addEventListener("click", () => {
-
-            calendarPage.classList.remove("visible");
-            galleryPage.classList.add("visible");
-
-            galleryPage.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        });
-    }
-
-});
+    
