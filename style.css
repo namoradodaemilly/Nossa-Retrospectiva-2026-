@@ -461,3 +461,8 @@ body {
         font-size: 0.95rem;
     }
 }
+
+.calendar-memory img,
+.calendar-memory video {
+    max-width: 100%;
+}
