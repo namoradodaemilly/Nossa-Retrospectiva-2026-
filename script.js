@@ -1,13 +1,13 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ELEMENTOS PRINCIPAIS
     const capa = document.getElementById("capa");
     const livro = document.getElementById("livro");
     const botaoAbrir = document.getElementById("openBook");
 
     const paginas = document.querySelectorAll(".book-pages .page");
 
-    // Abrir o livro
+    // ABRIR O LIVRO
     if (botaoAbrir && capa && livro) {
         botaoAbrir.addEventListener("click", () => {
 
@@ -24,50 +24,47 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Navegação entre capítulos
+    // MOSTRAR UMA PÁGINA
     function mostrarPagina(id) {
 
         paginas.forEach(pagina => {
             pagina.classList.remove("visible");
         });
 
-        const destino = document.getElementById(id);
+        const paginaSelecionada = document.getElementById(id);
 
-        if (destino) {
-            destino.classList.add("visible");
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
+        if (paginaSelecionada) {
+            paginaSelecionada.classList.add("visible");
+            paginaSelecionada.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
             });
         }
-
     }
 
-    // Botões de navegação
+    // BOTÕES DE NAVEGAÇÃO
     document.querySelectorAll("[data-page]").forEach(botao => {
 
         botao.addEventListener("click", () => {
-
-            mostrarPagina(botao.dataset.page);
-
+            const destino = botao.dataset.page;
+            mostrarPagina(destino);
         });
 
     });
 
-    // Revelar mensagem final
+    // REVELAR MENSAGEM FINAL
     const botaoMensagem = document.getElementById("revelarMensagem");
-    const mensagem = document.getElementById("mensagemFinal");
+    const mensagemFinal = document.getElementById("mensagemFinal");
 
-    if (botaoMensagem && mensagem) {
+    if (botaoMensagem && mensagemFinal) {
 
         botaoMensagem.addEventListener("click", () => {
 
-            mensagem.classList.add("aberta");
+            mensagemFinal.classList.add("aberta");
 
             botaoMensagem.style.display = "none";
 
-            mensagem.scrollIntoView({
+            mensagemFinal.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
@@ -76,20 +73,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // Ampliar fotografias da galeria
-    document.querySelectorAll(".photo-grid img").forEach(foto => {
+    // ABRIR FOTOS DA GALERIA EM TAMANHO MAIOR
+    document.addEventListener("click", evento => {
 
-        foto.addEventListener("click", () => {
-            window.open(foto.src, "_blank");
-        });
-
-    });
-
-    // Ampliar fotografias do calendário
-    document.addEventListener("click", event => {
-
-        if (event.target.matches(".calendar-memory img")) {
-            window.open(event.target.src, "_blank");
+        if (
+            evento.target.matches(".photo-grid img") ||
+            evento.target.matches(".calendar-memory img")
+        ) {
+            window.open(evento.target.src, "_blank");
         }
 
     });
