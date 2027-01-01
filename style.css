@@ -737,3 +737,11 @@ button {
         transform: translateY(0);
     }
 }
+
+/* Animação ao entrar no nosso cantinho */
+
+.senha-saindo {
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
