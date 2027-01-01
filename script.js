@@ -1,101 +1,75 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    const openBook = document.getElementById("openBook");
-    const enterMemories = document.getElementById("enterMemories");
+    const capa = document.getElementById("capa");
+    const livro = document.getElementById("livro");
 
-    const cover = document.getElementById("capa");
-    const book = document.getElementById("livro");
     const intro = document.querySelector(".intro-page");
+    const retrospectiva = document.getElementById("retrospectiva");
+    const galeria = document.getElementById("galeria");
+    const calendario = document.getElementById("calendario");
 
-    const retrospective = document.getElementById("retrospectiva");
-    const gallery = document.getElementById("galeria");
-    const calendar = document.getElementById("calendario");
+    const paginas = [intro, retrospectiva, galeria, calendario];
 
-    const backToLetter = document.getElementById("backToLetter");
-    const backToGallery = document.getElementById("backToGallery");
-    const openCalendar = document.getElementById("openCalendar");
+    function mostrarPagina(pagina) {
+        paginas.forEach(item => {
+            item.hidden = true;
+            item.classList.remove("visible");
+        });
 
-    // Abrir o livro
-    openBook.addEventListener("click", () => {
-        cover.classList.add("opening");
+        pagina.hidden = false;
+        pagina.classList.add("visible");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("openBook").addEventListener("click", () => {
+        capa.classList.add("opening");
 
         setTimeout(() => {
-            cover.style.display = "none";
-            book.classList.add("visible");
-            intro.style.display = "block";
-            intro.scrollIntoView({ behavior: "smooth", block: "start" });
+            capa.hidden = true;
+            livro.classList.add("visible");
+            mostrarPagina(intro);
         }, 1100);
     });
 
-    // Navegação entre capítulos
-    function mostrarPagina(pagina) {
-        const paginas = [
-            intro,
-            retrospective,
-            gallery,
-            calendar
-        ];
-
-        paginas.forEach(item => {
-            if (item) {
-                item.style.display = "none";
-                item.classList.remove("visible");
-            }
-        });
-
-        pagina.style.display = "block";
-        pagina.classList.add("visible");
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-
-    // Entrar na retrospectiva
-    enterMemories.addEventListener("click", () => {
-        mostrarPagina(retrospective);
+    document.getElementById("enterMemories").addEventListener("click", () => {
+        mostrarPagina(retrospectiva);
     });
 
-    // Botão para abrir a galeria
     const galleryButton = document.createElement("button");
-
     galleryButton.className = "gold-button";
     galleryButton.textContent = "Ver nossa galeria de memórias 💚💜";
-
-    retrospective.appendChild(galleryButton);
+    retrospectiva.appendChild(galleryButton);
 
     galleryButton.addEventListener("click", () => {
-        mostrarPagina(gallery);
+        mostrarPagina(galeria);
     });
 
-    // Abrir calendário
-    openCalendar.addEventListener("click", () => {
-        mostrarPagina(calendar);
+    document.getElementById("openCalendar").addEventListener("click", () => {
+        mostrarPagina(calendario);
     });
 
-    // Voltar para a galeria
-    backToGallery.addEventListener("click", () => {
-        mostrarPagina(gallery);
+    document.getElementById("backToGallery").addEventListener("click", () => {
+        mostrarPagina(galeria);
     });
 
-    // Voltar para a carta
-    backToLetter.addEventListener("click", () => {
-        mostrarPagina(retrospective);
+    document.getElementById("backToLetter").addEventListener("click", () => {
+        mostrarPagina(retrospectiva);
     });
 
-    // Ampliar fotografias da galeria
-    document.querySelectorAll(".photo-grid img").forEach(photo => {
-        photo.addEventListener("click", () => {
-            window.open(photo.src, "_blank");
-        });
-    });
-
-    // Ampliar fotografias do calendário
     document.addEventListener("click", event => {
-        if (event.target.matches(".calendar-memory img")) {
+        if (event.target.matches(".photo-grid img, .calendar-memory img")) {
             window.open(event.target.src, "_blank");
         }
+    });
+
+    // Estado inicial
+    capa.hidden = false;
+    livro.classList.remove("visible");
+    paginas.forEach(pagina => {
+        pagina.hidden = true;
+        pagina.classList.remove("visible");
     });
 
 });
