@@ -466,3 +466,12 @@ body {
 .calendar-memory video {
     max-width: 100%;
 }
+
+/* Esconder a galeria até chegar sua vez */
+.gallery-page {
+    display: none;
+}
+
+.gallery-page.visible {
+    display: block;
+}
