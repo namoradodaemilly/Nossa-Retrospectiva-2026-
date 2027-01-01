@@ -1,4 +1,3 @@
-
 const openBook = document.getElementById("openBook");
 const enterMemories = document.getElementById("enterMemories");
 
