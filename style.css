@@ -7,29 +7,39 @@
     box-sizing: border-box;
 }
 
+:root {
+    --verde: #245b45;
+    --verde-escuro: #102b23;
+    --roxo: #60416f;
+    --dourado: #c6a45d;
+    --papel: #f5ead2;
+    --texto: #392b20;
+}
+
 body {
     min-height: 100vh;
     background:
         radial-gradient(ellipse at top, #294b3d 0%, transparent 55%),
         linear-gradient(135deg, #091a15, #171020 70%, #0b1713);
-    color: #33251d;
+    color: var(--texto);
     font-family: 'Cormorant Garamond', serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 35px 16px;
+    padding: 30px 15px;
+}
+
+button {
+    font-family: 'Playfair Display', serif;
 }
 
 .book-container {
     width: 100%;
     max-width: 850px;
+    margin: auto;
     perspective: 1600px;
 }
 
 /* CAPA */
 
 .book-cover {
-    position: relative;
     width: 100%;
     min-height: 650px;
     background: radial-gradient(circle at center, #24533e, #103324 75%);
@@ -41,7 +51,6 @@ body {
     padding: 20px;
     transform-origin: left center;
     transition: transform 1.5s ease, opacity 1s ease;
-    z-index: 2;
 }
 
 .cover-decoration {
@@ -75,7 +84,6 @@ body {
     line-height: 1.1;
     margin: 30px 0;
     font-weight: 500;
-    text-shadow: 2px 3px 5px #0008;
 }
 
 .cover-line {
@@ -102,13 +110,12 @@ body {
     background: linear-gradient(135deg, #d5b779, #a47d3e);
     color: #19251b;
     padding: 14px 25px;
-    border-radius: 3px;
-    font-family: 'Playfair Display', serif;
+    border-radius: 5px;
     font-size: 15px;
     cursor: pointer;
-    margin-top: 35px;
+    margin: 25px 8px 0;
     box-shadow: 0 5px 15px #0004;
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
 
 .gold-button:hover {
@@ -116,23 +123,30 @@ body {
     filter: brightness(1.12);
 }
 
-/* PÁGINAS */
+/* LIVRO E PÁGINAS */
 
 .book-pages {
     display: none;
     background: #d8c5a0;
-    border-radius: 4px;
+    border-radius: 5px;
     box-shadow: 0 15px 40px #0008;
     overflow: hidden;
 }
 
 .page {
+    display: none;
+    width: 100%;
     min-height: 600px;
     padding: 55px 35px;
     background: radial-gradient(ellipse at center, #f5ead2, #d8c5a0);
     border: 12px solid #a58b61;
     position: relative;
     text-align: center;
+}
+
+.page.visible {
+    display: block;
+    animation: revealPage .8s ease both;
 }
 
 .page-number {
@@ -154,7 +168,7 @@ body {
     font-family: 'Playfair Display', serif;
     font-size: clamp(30px, 7vw, 43px);
     font-weight: 500;
-    color: #284634;
+    color: var(--verde);
     margin-bottom: 20px;
 }
 
@@ -171,18 +185,7 @@ body {
     margin-bottom: 25px;
 }
 
-.next-page {
-    border-top: 2px solid #b79b6b;
-}
-
-.next-page p:not(.page-number):not(.eyebrow) {
-    font-size: 22px;
-    line-height: 1.7;
-    text-align: justify;
-    margin-top: 25px;
-}
-
-/* CARTA */
+/* CARTAS */
 
 .letter {
     text-align: justify;
@@ -197,10 +200,6 @@ body {
 }
 
 /* GALERIA */
-
-.gallery-page {
-    width: 100%;
-}
 
 .gallery-intro {
     font-size: 19px;
@@ -218,14 +217,13 @@ body {
 .memory-category h3 {
     font-family: 'Playfair Display', serif;
     font-size: 27px;
-    color: #284634;
+    color: var(--verde);
     margin-bottom: 8px;
 }
 
 .memory-category > p {
     font-size: 18px;
     margin-bottom: 22px;
-    text-align: center;
 }
 
 .photo-grid {
@@ -236,8 +234,7 @@ body {
 }
 
 .photo-grid img,
-.photo-grid video,
-.memory-video {
+.photo-grid video {
     display: block;
     width: 100%;
     height: 190px;
@@ -250,7 +247,7 @@ body {
 
 .photo-grid img {
     cursor: pointer;
-    transition: transform 0.25s ease;
+    transition: transform .25s ease;
 }
 
 .photo-grid img:hover {
@@ -261,12 +258,86 @@ body {
     object-fit: contain;
 }
 
-.memory-video {
-    max-width: 550px;
-    height: auto;
-    max-height: 350px;
+/* CALENDÁRIO */
+
+.calendar-month {
+    margin: 35px 0;
+    padding: 24px 18px;
+    border: 1px solid #ad8741;
+    border-radius: 15px;
+    background: #ffffff47;
+    box-shadow: 0 5px 18px #281e0f14;
+}
+
+.calendar-month h3 {
+    color: var(--verde);
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.calendar-month-intro {
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 25px;
+    font-size: 19px;
+}
+
+.calendar-memory {
     margin: 25px auto;
+    max-width: 620px;
+    text-align: center;
+}
+
+.calendar-memory img,
+.calendar-memory video {
+    display: block;
+    width: 100%;
+    max-height: 480px;
     object-fit: contain;
+    border-radius: 12px;
+    background: #0001;
+    box-shadow: 0 4px 14px #0002;
+}
+
+.calendar-memory p {
+    margin: 12px 4px 0;
+    line-height: 1.7;
+    font-size: 18px;
+}
+
+/* MÚSICAS */
+
+.music-item {
+    margin: 25px 0;
+    padding: 20px;
+    background: #fff9ed80;
+    border: 1px solid #b69a6b;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.music-item h3 {
+    color: var(--verde);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.music-item p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+/* MENSAGEM FINAL */
+
+.mensagem-escondida {
+    display: none;
+    margin-top: 30px;
+}
+
+.mensagem-escondida.aberta {
+    display: block;
+    animation: revealPage .8s ease both;
 }
 
 /* ANIMAÇÕES */
@@ -275,20 +346,6 @@ body {
     transform: rotateY(-110deg);
     opacity: 0;
     pointer-events: none;
-}
-
-.book-pages.visible {
-    display: block;
-    animation: revealPage 1s ease both;
-}
-
-.next-page {
-    display: none;
-}
-
-.next-page.visible {
-    display: block;
-    animation: revealPage 0.8s ease both;
 }
 
 @keyframes revealPage {
@@ -307,10 +364,6 @@ body {
 @media (max-width: 600px) {
     body {
         padding: 15px 8px;
-    }
-
-    .book-container {
-        max-width: 100%;
     }
 
     .book-cover {
@@ -343,12 +396,7 @@ body {
     }
 
     .letter p {
-        font-size: 19px !important;
-    }
-
-    .memory-category {
-        padding: 18px 9px;
-        margin: 25px 0;
+        font-size: 19px;
     }
 
     .photo-grid {
@@ -361,88 +409,15 @@ body {
         height: 145px;
     }
 
-    .memory-video {
-        max-height: 260px;
+    .memory-category {
+        padding: 18px 9px;
+        margin: 25px 0;
     }
 
     .memory-category h3 {
         font-size: 23px;
     }
-}
 
-/* ===== CALENDÁRIO DE MEMÓRIAS ===== */
-
-.calendar-page {
-    display: none;
-}
-
-.calendar-page.visible {
-    display: block;
-}
-
-.calendar-month {
-    margin: 35px 0;
-    padding: 24px 18px;
-    border: 1px solid rgba(173, 135, 65, 0.45);
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.28);
-    box-shadow: 0 5px 18px rgba(40, 30, 15, 0.08);
-}
-
-.calendar-month h3 {
-    color: #245b45;
-    font-family: Georgia, serif;
-    font-size: 1.8rem;
-    text-align: center;
-    margin: 0 0 15px;
-}
-
-.calendar-month-intro {
-    line-height: 1.8;
-    text-align: justify;
-    margin-bottom: 25px;
-}
-
-.calendar-memory {
-    margin: 25px auto;
-    max-width: 620px;
-    text-align: center;
-}
-
-.calendar-memory img,
-.calendar-memory video {
-    display: block;
-    width: 100%;
-    max-height: 480px;
-    object-fit: contain;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.06);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
-}
-
-.calendar-memory p {
-    margin: 12px 4px 0;
-    line-height: 1.7;
-    text-align: center;
-    font-size: 1rem;
-}
-
-.calendar-divider {
-    width: 65%;
-    margin: 28px auto;
-    border: 0;
-    border-top: 1px solid rgba(120, 91, 45, 0.3);
-}
-
-.calendar-end {
-    text-align: center;
-    line-height: 1.8;
-    margin: 30px 0;
-    color: #245b45;
-    font-family: Georgia, serif;
-}
-
-@media (max-width: 600px) {
     .calendar-month {
         padding: 18px 12px;
         margin: 24px 0;
@@ -458,24 +433,6 @@ body {
     }
 
     .calendar-memory p {
-        font-size: 0.95rem;
+        font-size: 17px;
     }
-}
-
-.calendar-memory img,
-.calendar-memory video {
-    max-width: 100%;
-}
-
-/* Esconder a galeria até chegar sua vez */
-.gallery-page {
-    display: none;
-}
-
-.gallery-page.visible {
-    display: block;
-}
-
-[hidden] {
-    display: none !important;
 }
