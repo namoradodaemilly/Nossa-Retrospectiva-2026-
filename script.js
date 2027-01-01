@@ -3,73 +3,99 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const capa = document.getElementById("capa");
     const livro = document.getElementById("livro");
+    const botaoAbrir = document.getElementById("openBook");
 
-    const intro = document.querySelector(".intro-page");
-    const retrospectiva = document.getElementById("retrospectiva");
-    const galeria = document.getElementById("galeria");
-    const calendario = document.getElementById("calendario");
+    const paginas = document.querySelectorAll(".book-pages .page");
 
-    const paginas = [intro, retrospectiva, galeria, calendario];
+    // Abrir o livro
+    botaoAbrir.addEventListener("click", () => {
 
-    function mostrarPagina(pagina) {
-        paginas.forEach(item => {
-            item.hidden = true;
-            item.classList.remove("visible");
-        });
-
-        pagina.hidden = false;
-        pagina.classList.add("visible");
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("openBook").addEventListener("click", () => {
         capa.classList.add("opening");
 
         setTimeout(() => {
-            capa.hidden = true;
-            livro.classList.add("visible");
-            mostrarPagina(intro);
+            capa.style.display = "none";
+            livro.style.display = "block";
+
+            mostrarPagina("introducao");
+
         }, 1100);
+
     });
 
-    document.getElementById("enterMemories").addEventListener("click", () => {
-        mostrarPagina(retrospectiva);
-    });
+    // Navegação entre capítulos
+    function mostrarPagina(id) {
 
-    const galleryButton = document.createElement("button");
-    galleryButton.className = "gold-button";
-    galleryButton.textContent = "Ver nossa galeria de memórias 💚💜";
-    retrospectiva.appendChild(galleryButton);
+        paginas.forEach(pagina => {
+            pagina.classList.remove("visible");
+        });
 
-    galleryButton.addEventListener("click", () => {
-        mostrarPagina(galeria);
-    });
+        const destino = document.getElementById(id);
 
-    document.getElementById("openCalendar").addEventListener("click", () => {
-        mostrarPagina(calendario);
-    });
+        if (destino) {
+            destino.classList.add("visible");
 
-    document.getElementById("backToGallery").addEventListener("click", () => {
-        mostrarPagina(galeria);
-    });
-
-    document.getElementById("backToLetter").addEventListener("click", () => {
-        mostrarPagina(retrospectiva);
-    });
-
-    document.addEventListener("click", event => {
-        if (event.target.matches(".photo-grid img, .calendar-memory img")) {
-            window.open(event.target.src, "_blank");
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         }
+
+    }
+
+    // Botões de navegação
+    document.querySelectorAll("[data-page]").forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            const destino = botao.dataset.page;
+
+            mostrarPagina(destino);
+
+        });
+
     });
 
-    // Estado inicial
-    capa.hidden = false;
-    livro.classList.remove("visible");
-    paginas.forEach(pagina => {
-        pagina.hidden = true;
-        pagina.classList.remove("visible");
+    // Revelar mensagem final
+    const botaoMensagem = document.getElementById("revelarMensagem");
+    const mensagem = document.getElementById("mensagemFinal");
+
+    if (botaoMensagem && mensagem) {
+
+        botaoMensagem.addEventListener("click", () => {
+
+            mensagem.classList.add("aberta");
+
+            botaoMensagem.style.display = "none";
+
+            mensagem.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+    }
+
+    // Ampliar fotografias da galeria
+    document.querySelectorAll(".photo-grid img").forEach(foto => {
+
+        foto.addEventListener("click", () => {
+
+            window.open(foto.src, "_blank");
+
+        });
+
+    });
+
+    // Ampliar fotografias do calendário
+    document.addEventListener("click", event => {
+
+        if (event.target.matches(".calendar-memory img")) {
+
+            window.open(event.target.src, "_blank");
+
+        }
+
     });
 
 });
