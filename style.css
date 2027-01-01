@@ -1,5 +1,8 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
 
 * {
     margin: 0;
@@ -10,10 +13,17 @@
 :root {
     --verde: #245b45;
     --verde-escuro: #102b23;
+    --verde-claro: #527b62;
     --roxo: #60416f;
     --dourado: #c6a45d;
+    --dourado-claro: #e5ce91;
     --papel: #f5ead2;
+    --papel-escuro: #d8c5a0;
     --texto: #392b20;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -30,6 +40,10 @@ button {
     font-family: 'Playfair Display', serif;
 }
 
+/* ========================================
+   ESTRUTURA DO LIVRO
+======================================== */
+
 .book-container {
     width: 100%;
     max-width: 850px;
@@ -37,26 +51,33 @@ button {
     perspective: 1600px;
 }
 
-/* CAPA */
+/* ========================================
+   CAPA DO LIVRO
+======================================== */
 
 .book-cover {
     width: 100%;
     min-height: 650px;
-    background: radial-gradient(circle at center, #24533e, #103324 75%);
+    background:
+        radial-gradient(circle at center, #24533e, #103324 75%);
     border: 5px solid #a88645;
     border-radius: 7px 18px 18px 7px;
-    box-shadow: 0 0 0 5px #382b20, 0 0 0 7px #b69a5e,
-        15px 20px 45px #0009, inset 8px 0 15px #0005;
+    box-shadow:
+        0 0 0 5px #382b20,
+        0 0 0 7px #b69a5e,
+        15px 20px 45px #0009,
+        inset 8px 0 15px #0005;
     color: #e9d8a9;
     padding: 20px;
     transform-origin: left center;
     transition: transform 1.5s ease, opacity 1s ease;
+    position: relative;
 }
 
 .cover-decoration {
     min-height: 600px;
-    border: 1px solid #c6a45d;
-    outline: 1px solid #c6a45d;
+    border: 1px solid var(--dourado);
+    outline: 1px solid var(--dourado);
     outline-offset: 7px;
     display: flex;
     flex-direction: column;
@@ -103,7 +124,9 @@ button {
     margin-top: 20px;
 }
 
-/* BOTÕES */
+/* ========================================
+   BOTÕES
+======================================== */
 
 .gold-button {
     border: 1px solid #d4b66f;
@@ -123,11 +146,17 @@ button {
     filter: brightness(1.12);
 }
 
-/* LIVRO E PÁGINAS */
+.gold-button:active {
+    transform: scale(.97);
+}
+
+/* ========================================
+   LIVRO E PÁGINAS
+======================================== */
 
 .book-pages {
     display: none;
-    background: #d8c5a0;
+    background: var(--papel-escuro);
     border-radius: 5px;
     box-shadow: 0 15px 40px #0008;
     overflow: hidden;
@@ -138,7 +167,8 @@ button {
     width: 100%;
     min-height: 600px;
     padding: 55px 35px;
-    background: radial-gradient(ellipse at center, #f5ead2, #d8c5a0);
+    background:
+        radial-gradient(ellipse at center, #f5ead2, #d8c5a0);
     border: 12px solid #a58b61;
     position: relative;
     text-align: center;
@@ -185,13 +215,15 @@ button {
     margin-bottom: 25px;
 }
 
-/* CARTAS */
+/* ========================================
+   CARTAS E TEXTOS
+======================================== */
 
 .letter {
     text-align: justify;
     font-size: 21px;
     line-height: 1.8;
-    color: #392b20;
+    color: var(--texto);
 }
 
 .letter p {
@@ -199,7 +231,9 @@ button {
     text-indent: 25px;
 }
 
-/* GALERIA */
+/* ========================================
+   GALERIA DE FOTOGRAFIAS
+======================================== */
 
 .gallery-intro {
     font-size: 19px;
@@ -258,7 +292,9 @@ button {
     object-fit: contain;
 }
 
-/* CALENDÁRIO */
+/* ========================================
+   CALENDÁRIO DOS 12 MESES
+======================================== */
 
 .calendar-month {
     margin: 35px 0;
@@ -271,7 +307,7 @@ button {
 
 .calendar-month h3 {
     color: var(--verde);
-    font-family: Georgia, serif;
+    font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
     margin-bottom: 15px;
 }
@@ -300,13 +336,20 @@ button {
     box-shadow: 0 4px 14px #0002;
 }
 
+.calendar-memory img {
+    cursor: pointer;
+}
+
 .calendar-memory p {
     margin: 12px 4px 0;
     line-height: 1.7;
     font-size: 18px;
+    white-space: pre-line;
 }
 
-/* MÚSICAS */
+/* ========================================
+   MÚSICAS
+======================================== */
 
 .music-item {
     margin: 25px 0;
@@ -328,7 +371,9 @@ button {
     line-height: 1.6;
 }
 
-/* MENSAGEM FINAL */
+/* ========================================
+   MENSAGEM FINAL
+======================================== */
 
 .mensagem-escondida {
     display: none;
@@ -340,7 +385,9 @@ button {
     animation: revealPage .8s ease both;
 }
 
-/* ANIMAÇÕES */
+/* ========================================
+   ANIMAÇÕES
+======================================== */
 
 .book-cover.opening {
     transform: rotateY(-110deg);
@@ -353,15 +400,29 @@ button {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* CELULAR */
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+button:focus-visible,
+img:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULAR
+======================================== */
 
 @media (max-width: 600px) {
+
     body {
         padding: 15px 8px;
     }
@@ -373,6 +434,14 @@ button {
     .cover-decoration {
         min-height: 520px;
         padding: 15px;
+    }
+
+    .cover-small {
+        letter-spacing: 3px;
+    }
+
+    .book-cover h1 {
+        font-size: clamp(42px, 12vw, 60px);
     }
 
     .page {
@@ -427,6 +496,10 @@ button {
         font-size: 1.55rem;
     }
 
+    .calendar-month-intro {
+        font-size: 18px;
+    }
+
     .calendar-memory img,
     .calendar-memory video {
         max-height: 380px;
@@ -434,5 +507,55 @@ button {
 
     .calendar-memory p {
         font-size: 17px;
+    }
+
+    .music-item {
+        padding: 15px;
+    }
+}
+
+/* ========================================
+   CELULARES MUITO PEQUENOS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .cover-small {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .cover-year {
+        font-size: 24px;
+        letter-spacing: 6px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-grid img,
+    .photo-grid video {
+        height: 200px;
+    }
+
+    .page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+/* ========================================
+   REDUÇÃO DE MOVIMENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
