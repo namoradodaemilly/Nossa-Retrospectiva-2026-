@@ -267,9 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-        calendarContent.appendChild(blocoMes);
-
-    });
+        
 
     console.log("Calendário carregado:", mesesDoNossoAno.length, "meses.");
 
