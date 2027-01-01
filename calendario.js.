@@ -166,6 +166,9 @@ itens: [
 const calendarContent = document.getElementById("calendarContent");
 
 if (calendarContent) {
+
+console.log("COMEÇANDO A CRIAR OS MESES!");
+
     mesesDoNossoAno.forEach((mes) => {
         const blocoMes = document.createElement("section");
         blocoMes.className = "calendar-month";
@@ -220,3 +223,7 @@ if (calendarContent) {
         calendarContent.appendChild(blocoMes);
     });
 }
+
+console.log("CALENDÁRIO JS CARREGOU!");
+console.log("Elemento encontrado:", calendarContent);
+console.log("Quantidade de meses:", mesesDoNossoAno.length);
