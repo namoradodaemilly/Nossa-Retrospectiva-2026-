@@ -944,3 +944,307 @@ button {
         opacity: 0;
     }
 }
+
+/* ==========================================
+   NOVA ESTÉTICA — SCRAPBOOK VERDE & LAVANDA
+========================================== */
+
+:root {
+    --verde: #55765d;
+    --verde-escuro: #344f3d;
+    --verde-claro: #a9b99a;
+    --roxo: #80658e;
+    --dourado: #b99b70;
+    --dourado-claro: #dfc99f;
+    --papel: #f3eadb;
+    --papel-escuro: #dfd0b9;
+    --texto: #514235;
+
+    --lavanda: #d8c6e9;
+    --lavanda-clara: #eee5f3;
+    --verde-salvia: #c4d0b8;
+    --vinho-suave: #a87578;
+}
+
+/* FUNDO MAIS CLARO E ACONCHEGANTE */
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 10%, #d9c9e8 0%, transparent 32%),
+        radial-gradient(ellipse at 85% 75%, #a9b99a 0%, transparent 35%),
+        linear-gradient(135deg, #e8dfd1, #d9d5df 50%, #d4dfd0);
+    background-attachment: fixed;
+    color: var(--texto);
+}
+
+/* MANTÉM O LIVRO ACIMA DOS EMOJIS */
+
+.book-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* CAPA DO LIVRO */
+
+.book-cover {
+    background:
+        radial-gradient(circle at 20% 20%, #718c72, transparent 45%),
+        radial-gradient(circle at 85% 85%, #8b7198, transparent 50%),
+        linear-gradient(135deg, #496b53, #5d5270);
+    border-color: #d5c29a;
+    box-shadow:
+        0 0 0 5px #82745e,
+        0 0 0 8px #e4d5b6,
+        12px 18px 35px #51423555,
+        inset 8px 0 15px #0002;
+    color: #fff4df;
+}
+
+.cover-decoration {
+    border-color: #e4d1ad;
+    outline-color: #e4d1ad;
+}
+
+.cover-symbol,
+.cover-small {
+    color: #f0dfc0;
+}
+
+.cover-line {
+    background: #e4d1ad;
+}
+
+/* BOTÕES */
+
+.gold-button {
+    background: linear-gradient(135deg, #a9b99a, #c9b5dc);
+    border: 1px solid #8c789b;
+    color: #394b3c;
+    box-shadow: 0 5px 13px #51423520;
+    border-radius: 8px;
+}
+
+.gold-button:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 7px 18px #51423530;
+}
+
+/* PÁGINAS DO LIVRO */
+
+.book-pages {
+    background: #d8c9b5;
+    border: 1px solid #b7a58b;
+    box-shadow: 0 18px 45px #51423535;
+}
+
+.page {
+    background:
+        radial-gradient(ellipse at 10% 5%, #fffaf0 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 90%, #e5d9e9 0%, transparent 38%),
+        linear-gradient(135deg, #f4eadb, #eee3d2);
+    border: 10px solid #d1bea0;
+    outline: 1px solid #b49b7b;
+    outline-offset: -15px;
+}
+
+.page-number {
+    color: #927d9c;
+}
+
+.eyebrow {
+    color: #92758e;
+}
+
+.page h2 {
+    color: #55765d;
+}
+
+.ornament {
+    color: #a77f9c;
+}
+
+/* CARTAS E TEXTOS */
+
+.letter {
+    color: #514235;
+}
+
+.letter p {
+    line-height: 1.85;
+}
+
+/* CATEGORIAS DA GALERIA */
+
+.gallery-category {
+    position: relative;
+    background:
+        linear-gradient(145deg, #fffaf0e8, #e9e0e9e8);
+    border: 1px solid #c5b397;
+    border-radius: 3px;
+    box-shadow: 3px 5px 15px #51423515;
+}
+
+.gallery-category:nth-of-type(even) {
+    transform: rotate(-0.35deg);
+}
+
+.gallery-category:nth-of-type(odd) {
+    transform: rotate(0.35deg);
+}
+
+.gallery-category h3 {
+    color: #60785d;
+}
+
+/* FOTOGRAFIAS COM APARÊNCIA DE POLAROID */
+
+.photo-grid {
+    gap: 18px;
+}
+
+.photo-grid img,
+.photo-grid video {
+    border: 7px solid #fffaf0;
+    border-bottom-width: 19px;
+    border-radius: 2px;
+    background: #fffaf0;
+    box-shadow:
+        0 3px 8px #51423525,
+        2px 5px 12px #51423515;
+}
+
+.photo-grid img:nth-child(odd) {
+    transform: rotate(-1.5deg);
+}
+
+.photo-grid img:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.photo-grid img:hover {
+    transform: scale(1.04) rotate(0deg);
+    z-index: 2;
+}
+
+/* CALENDÁRIO */
+
+.calendar-month {
+    position: relative;
+    background:
+        linear-gradient(135deg, #fffaf0, #e9e0ed);
+    border: 1px solid #c6b394;
+    border-radius: 5px;
+    box-shadow: 3px 5px 15px #51423518;
+}
+
+.calendar-month:nth-of-type(even) {
+    transform: rotate(0.3deg);
+}
+
+.calendar-month h3 {
+    color: #80658e;
+    border-bottom: 1px dashed #b9a6b9;
+    padding-bottom: 12px;
+}
+
+/* MEMÓRIAS DE CADA MÊS */
+
+.calendar-memory {
+    background: #fffaf0;
+    border: 1px solid #d2c1a5;
+    border-radius: 3px;
+    box-shadow: 2px 4px 12px #51423520;
+}
+
+.calendar-memory-photos img,
+.calendar-memory-photos video {
+    border: 6px solid #fff;
+    border-radius: 2px;
+    box-shadow: 0 3px 10px #51423525;
+}
+
+/* MÚSICAS */
+
+.music-item {
+    background: linear-gradient(135deg, #f7efe3, #e9e0ed);
+    border: 1px solid #c9b8a0;
+    border-radius: 5px;
+    box-shadow: 2px 4px 12px #51423512;
+}
+
+.music-item h3 {
+    color: #55765d;
+}
+
+.music-card {
+    background: #fffaf0;
+    border: 1px solid #d4c3aa;
+    border-radius: 5px;
+}
+
+.music-name,
+.music-description {
+    color: #80658e;
+}
+
+.music-play-button {
+    background: linear-gradient(135deg, #68866b, #9277a2);
+}
+
+/* TELA DE SENHA */
+
+.tela-senha {
+    background:
+        radial-gradient(circle at 20% 20%, #d9c8e8, transparent 45%),
+        radial-gradient(circle at 80% 80%, #b8c9ae, transparent 45%),
+        linear-gradient(135deg, #e9dfd0, #dcd4e5);
+}
+
+.caixa-senha {
+    background: linear-gradient(145deg, #f7efe3, #e8e0ed);
+    border: 1px solid #b7a185;
+    box-shadow: 0 15px 40px #51423535;
+}
+
+.caixa-senha h1 {
+    color: #55765d;
+}
+
+.caixa-senha p {
+    color: #514235;
+}
+
+#senhaInput {
+    background: #fffaf0;
+    border-color: #b7a185;
+    color: #514235;
+}
+
+#senhaInput:focus {
+    border-color: #9277a2;
+    box-shadow: 0 0 12px #9277a240;
+}
+
+#entrarSenha {
+    background: linear-gradient(135deg, #a9b99a, #c9b5dc);
+    color: #394b3c;
+}
+
+#erroSenha {
+    color: #a45f68;
+}
+
+/* DETALHES EM CELULARES */
+
+@media (max-width: 600px) {
+    .gallery-category:nth-of-type(even),
+    .gallery-category:nth-of-type(odd),
+    .calendar-month:nth-of-type(even) {
+        transform: none;
+    }
+
+    .photo-grid img:nth-child(odd),
+    .photo-grid img:nth-child(even) {
+        transform: none;
+    }
+}
