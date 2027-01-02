@@ -946,305 +946,196 @@ button {
 }
 
 /* ==========================================
-   NOVA ESTÉTICA — SCRAPBOOK VERDE & LAVANDA
+   NOVA ESTÉTICA — NOSSO SCRAPBOOK 💚💜
 ========================================== */
 
 :root {
-    --verde: #55765d;
-    --verde-escuro: #344f3d;
-    --verde-claro: #a9b99a;
-    --roxo: #80658e;
-    --dourado: #b99b70;
-    --dourado-claro: #dfc99f;
-    --papel: #f3eadb;
-    --papel-escuro: #dfd0b9;
-    --texto: #514235;
+    --verde: #66856f;
+    --verde-escuro: #405e4a;
+    --verde-claro: #a9c1a5;
 
-    --lavanda: #d8c6e9;
-    --lavanda-clara: #eee5f3;
-    --verde-salvia: #c4d0b8;
-    --vinho-suave: #a87578;
+    --roxo: #8976a7;
+    --dourado: #c6ad83;
+    --dourado-claro: #e9d9b8;
+
+    --papel: #fffaf0;
+    --papel-escuro: #eee4d3;
+    --texto: #51463f;
 }
 
-/* FUNDO MAIS CLARO E ACONCHEGANTE */
+/* FUNDO GERAL */
 
 body {
     background:
-        radial-gradient(ellipse at 15% 10%, #d9c9e8 0%, transparent 32%),
-        radial-gradient(ellipse at 85% 75%, #a9b99a 0%, transparent 35%),
-        linear-gradient(135deg, #e8dfd1, #d9d5df 50%, #d4dfd0);
-    background-attachment: fixed;
+        radial-gradient(ellipse at 15% 15%, #dce8d8 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 70%, #e5dcef 0%, transparent 42%),
+        linear-gradient(135deg, #f5efe3, #eee9f3, #e7eee4);
+
     color: var(--texto);
 }
 
-/* MANTÉM O LIVRO ACIMA DOS EMOJIS */
-
-.book-container {
-    position: relative;
-    z-index: 1;
-}
-
-/* CAPA DO LIVRO */
+/* CAPA */
 
 .book-cover {
     background:
-        radial-gradient(circle at 20% 20%, #718c72, transparent 45%),
-        radial-gradient(circle at 85% 85%, #8b7198, transparent 50%),
-        linear-gradient(135deg, #496b53, #5d5270);
-    border-color: #d5c29a;
+        radial-gradient(circle at 20% 20%, #879f87, transparent 50%),
+        linear-gradient(145deg, #526e5b, #76658b);
+
+    border-color: #d7c39d;
+
     box-shadow:
-        0 0 0 5px #82745e,
-        0 0 0 8px #e4d5b6,
-        12px 18px 35px #51423555,
+        0 0 0 5px #eee3d0,
+        0 0 0 7px #bca77e,
+        15px 20px 45px #55476b35,
         inset 8px 0 15px #0002;
-    color: #fff4df;
 }
 
+/* DETALHES DA CAPA */
+
 .cover-decoration {
-    border-color: #e4d1ad;
-    outline-color: #e4d1ad;
+    border-color: #e8d6b0;
+    outline-color: #e8d6b0;
 }
 
 .cover-symbol,
 .cover-small {
-    color: #f0dfc0;
-}
-
-.cover-line {
-    background: #e4d1ad;
+    color: #f5e9ce;
 }
 
 /* BOTÕES */
 
 .gold-button {
-    background: linear-gradient(135deg, #a9b99a, #c9b5dc);
-    border: 1px solid #8c789b;
-    color: #394b3c;
-    box-shadow: 0 5px 13px #51423520;
-    border-radius: 8px;
+    background: linear-gradient(135deg, #a5b99a, #b3a1c9);
+    border: 1px solid #d8c59f;
+    color: #fffdf8;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px #5c506b20;
 }
 
 .gold-button:hover {
-    filter: brightness(1.06);
-    box-shadow: 0 7px 18px #51423530;
+    box-shadow: 0 7px 20px #84749b35;
 }
 
-/* PÁGINAS DO LIVRO */
+/* PÁGINAS */
 
 .book-pages {
-    background: #d8c9b5;
-    border: 1px solid #b7a58b;
-    box-shadow: 0 18px 45px #51423535;
+    background: #e8decc;
+    box-shadow: 0 15px 45px #51443a30;
 }
 
 .page {
     background:
-        radial-gradient(ellipse at 10% 5%, #fffaf0 0%, transparent 45%),
-        radial-gradient(ellipse at 90% 90%, #e5d9e9 0%, transparent 38%),
-        linear-gradient(135deg, #f4eadb, #eee3d2);
-    border: 10px solid #d1bea0;
-    outline: 1px solid #b49b7b;
-    outline-offset: -15px;
-}
+        radial-gradient(circle at 10% 10%, #ffffff90, transparent 35%),
+        linear-gradient(145deg, #fffaf0, #f2ebdf);
 
-.page-number {
-    color: #927d9c;
-}
-
-.eyebrow {
-    color: #92758e;
+    border: 10px solid #e0d2b9;
+    outline: 1px solid #c8b794;
+    outline-offset: -5px;
 }
 
 .page h2 {
-    color: #55765d;
+    color: #647f68;
+}
+
+.eyebrow {
+    color: #8c789e;
 }
 
 .ornament {
-    color: #a77f9c;
+    color: #a18cba;
 }
 
-/* CARTAS E TEXTOS */
+/* CARTAS */
 
 .letter {
-    color: #514235;
-}
-
-.letter p {
-    line-height: 1.85;
+    color: #55483e;
 }
 
 /* CATEGORIAS DA GALERIA */
 
-.gallery-category {
-    position: relative;
-    background:
-        linear-gradient(145deg, #fffaf0e8, #e9e0e9e8);
-    border: 1px solid #c5b397;
-    border-radius: 3px;
-    box-shadow: 3px 5px 15px #51423515;
+.gallery-category,
+.calendar-memory,
+.music-item {
+    background: #ffffffb8;
+    border: 1px solid #d8c9ad;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px #62534512;
 }
 
-.gallery-category:nth-of-type(even) {
-    transform: rotate(-0.35deg);
+.gallery-category h3,
+.calendar-month h3,
+.music-item h3 {
+    color: #718c72;
 }
 
-.gallery-category:nth-of-type(odd) {
-    transform: rotate(0.35deg);
-}
-
-.gallery-category h3 {
-    color: #60785d;
-}
-
-/* FOTOGRAFIAS COM APARÊNCIA DE POLAROID */
-
-.photo-grid {
-    gap: 18px;
-}
+/* FOTOGRAFIAS */
 
 .photo-grid img,
 .photo-grid video {
-    border: 7px solid #fffaf0;
-    border-bottom-width: 19px;
-    border-radius: 2px;
-    background: #fffaf0;
-    box-shadow:
-        0 3px 8px #51423525,
-        2px 5px 12px #51423515;
+    border: 5px solid #fffdf7;
+    border-radius: 3px;
+    box-shadow: 0 5px 14px #4c40352b;
 }
 
-.photo-grid img:nth-child(odd) {
-    transform: rotate(-1.5deg);
-}
-
-.photo-grid img:nth-child(even) {
-    transform: rotate(1.5deg);
-}
-
-.photo-grid img:hover {
-    transform: scale(1.04) rotate(0deg);
-    z-index: 2;
+.calendar-memory-photos img,
+.calendar-memory-photos video {
+    border: 6px solid #fffdf7;
+    border-radius: 3px;
 }
 
 /* CALENDÁRIO */
 
 .calendar-month {
-    position: relative;
-    background:
-        linear-gradient(135deg, #fffaf0, #e9e0ed);
-    border: 1px solid #c6b394;
-    border-radius: 5px;
-    box-shadow: 3px 5px 15px #51423518;
-}
-
-.calendar-month:nth-of-type(even) {
-    transform: rotate(0.3deg);
-}
-
-.calendar-month h3 {
-    color: #80658e;
-    border-bottom: 1px dashed #b9a6b9;
-    padding-bottom: 12px;
-}
-
-/* MEMÓRIAS DE CADA MÊS */
-
-.calendar-memory {
-    background: #fffaf0;
-    border: 1px solid #d2c1a5;
-    border-radius: 3px;
-    box-shadow: 2px 4px 12px #51423520;
-}
-
-.calendar-memory-photos img,
-.calendar-memory-photos video {
-    border: 6px solid #fff;
-    border-radius: 2px;
-    box-shadow: 0 3px 10px #51423525;
+    background: #ffffffa8;
+    border: 1px solid #d5c4a7;
+    border-radius: 8px;
+    box-shadow: 0 5px 18px #51443a12;
 }
 
 /* MÚSICAS */
 
-.music-item {
-    background: linear-gradient(135deg, #f7efe3, #e9e0ed);
-    border: 1px solid #c9b8a0;
-    border-radius: 5px;
-    box-shadow: 2px 4px 12px #51423512;
-}
-
-.music-item h3 {
-    color: #55765d;
-}
-
 .music-card {
-    background: #fffaf0;
-    border: 1px solid #d4c3aa;
-    border-radius: 5px;
+    background: #f9f5ed;
+    border-color: #d9c9aa;
 }
 
 .music-name,
 .music-description {
-    color: #80658e;
+    color: #81709a;
 }
 
 .music-play-button {
-    background: linear-gradient(135deg, #68866b, #9277a2);
+    background: linear-gradient(135deg, #78977c, #9581b2);
 }
 
 /* TELA DE SENHA */
 
 .tela-senha {
     background:
-        radial-gradient(circle at 20% 20%, #d9c8e8, transparent 45%),
-        radial-gradient(circle at 80% 80%, #b8c9ae, transparent 45%),
-        linear-gradient(135deg, #e9dfd0, #dcd4e5);
+        radial-gradient(circle at 20% 20%, #dce8d8, transparent 50%),
+        linear-gradient(145deg, #f0e9f5, #e7eee3);
 }
 
 .caixa-senha {
-    background: linear-gradient(145deg, #f7efe3, #e8e0ed);
-    border: 1px solid #b7a185;
-    box-shadow: 0 15px 40px #51423535;
+    background: #fffaf0ed;
+    border-color: #c8b38e;
 }
 
 .caixa-senha h1 {
-    color: #55765d;
+    color: #718b70;
 }
 
 .caixa-senha p {
-    color: #514235;
+    color: #655a50;
 }
 
 #senhaInput {
-    background: #fffaf0;
-    border-color: #b7a185;
-    color: #514235;
-}
-
-#senhaInput:focus {
-    border-color: #9277a2;
-    box-shadow: 0 0 12px #9277a240;
+    background: #f5f0e8;
+    color: #51463f;
+    border-color: #c9b99b;
 }
 
 #entrarSenha {
-    background: linear-gradient(135deg, #a9b99a, #c9b5dc);
-    color: #394b3c;
-}
-
-#erroSenha {
-    color: #a45f68;
-}
-
-/* DETALHES EM CELULARES */
-
-@media (max-width: 600px) {
-    .gallery-category:nth-of-type(even),
-    .gallery-category:nth-of-type(odd),
-    .calendar-month:nth-of-type(even) {
-        transform: none;
-    }
-
-    .photo-grid img:nth-child(odd),
-    .photo-grid img:nth-child(even) {
-        transform: none;
-    }
+    background: linear-gradient(135deg, #8da98a, #a895c2);
+    color: white;
 }
