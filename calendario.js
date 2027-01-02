@@ -6,7 +6,7 @@ itens: [
 ["Janeiro.jpg", "o primeiro açai agente nunca se esquece."],
 ["Janeiro1.jpg", "lembro como se fosse hoje, você desesperada, doida pra comer jujuba de madrugada com tudo fechado."],
 ["Janeiro2.jpg", "nos dias seguintes não durou nem o farelo de açúcar da jujuba, por sorte c não comeu o pote tbm tlk."],
-["Janeiro3.jpg", "primeira vez que vi o AINFREDUN E A LINDA.\nDOIS FOFUXOS."],
+["Janeiro3.webp", "primeira vez que vi o AINFREDUN E A LINDA.\nDOIS FOFUXOS."],
 ["Janeiro4.jpg", "esses dias eram mágicos, jogar com você e poder passar as madrugadas inteira juntos, so de me lembrar eu me emociono."],
 ["Janeiro5.jpg", "esses dias eram mágicos, jogar com você e poder passar as madrugadas inteira juntos, so de me lembrar eu me emociono."],
 ["Começo de algo incrível1.jpg", "esses dias eram mágicos, jogar com você e poder passar as madrugadas inteira juntos, so de me lembrar eu me emociono."],
@@ -56,7 +56,7 @@ itens: [
 ["Abril2.jpg", "as primeiras fotos que botei de wallpaper no meu cll, slk eu amo tanto essas fotos."],
 ["Abril3.jpg", "essa foto é muito boa, foi de quando c tentou imitar uma foto parecida assim igual a minha akakakakakak."],
 ["Abril4.jpg", "sim mo eu ti amaria muito si tu fosse uma batata hihihihihihi."],
-["Abril6.webp", "toda vez que nois joga esse jogo eu não tanko a forma como agente se olha akakakakak."],
+["Abril5.webp", "toda vez que nois joga esse jogo eu não tanko a forma como agente se olha akakakakak."],
 ["Abril7.png", "toda vez que nois joga esse jogo eu não tanko a forma como agente se olha akakakakak."],
 ["Abril6.webp", "fofinha, coloquei essa foto porque achei fofo esse dia slk muito bom oh."]
 ]
@@ -152,12 +152,12 @@ nome: "Dezembro",
 texto: `E por fim, o último mês do ano, mas o começo do nosso futuro que tar por vim, podemos aproveitar o ano inteiro juntos, todos os dias, todas as semanas e todos os meses, aqui fizemos nosso skin de natal e estamos aqui comemorando nosso ano novo juntos hihihihihihi.`,
 itens: [
 ["Dezembro1.jpg", "o sol abençoando minha Deusa ai slk😭🙏✨️."],
-["Dezembro2.jpg", "minha Princesa pronta pro natal hihihihihihi ."],
+["Dezembro6.jpg", "minha Princesa pronta pro natal hihihihihihi ."],
 ["Dezembro3.jpg", "retrospectiva do roblox💚💜."],
 ["Dezembro2.jpg", "retrospectiva do roblox💚💜."],
 ["Dezembro4.jpg", "retrospectiva do discord💚💜."],
 ["Dezembro5.jpg", "agente com nossas alianças hihihihihihi💚💜💍"],
-["Dezembro6.jpg", "agente com nossas alianças hihihihihihi💚💜💍"]
+["Dezembro7.jpg", "agente com nossas alianças hihihihihihi💚💜💍"]
 ]
 }
 ];
