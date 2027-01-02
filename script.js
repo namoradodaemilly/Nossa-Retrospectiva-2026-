@@ -57,6 +57,28 @@ document.querySelectorAll("audio").forEach(audio => {
 
     });
 
+// VOLTAR AO INÍCIO DA RETROSPECTIVA
+
+const botaoVoltar = document.getElementById("voltarRetrospectiva");
+
+if (botaoVoltar) {
+    botaoVoltar.addEventListener("click", () => {
+
+        document.querySelectorAll("audio").forEach(audio => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+
+        mostrarPagina("retrospectiva");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+}
+    
     // REVELAR MENSAGEM FINAL
     const botaoMensagem = document.getElementById("revelarMensagem");
     const mensagemFinal = document.getElementById("mensagemFinal");
