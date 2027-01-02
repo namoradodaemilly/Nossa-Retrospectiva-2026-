@@ -1,11 +1,11 @@
 const mesesDoNossoAno = [
 {
 nome: "Janeiro",
-texto: `Assim como Janeiro é o começo do ano, nois começamos a se conhecer no começo do ano, passamos esse mês como dois estranhos que logo em seguida começaram a jogar juntos todas as madrugadas e a conversar bastante todos os dias, aqui iniciamos com uma amizade onde passávamos horas trocando ideia pra se conhecer melhor, e com apenas poucos dias nois dois ja tava falando bobagem e a xingando um ao outro com se agente se conhecesse a décadas e isso é muito incrível porque me sentia confortável dms em estar com sua companhia falando diversas bobagens.`,
+texto: `Assim como Janeiro é o começo do ano, nois começamos a se conhecer no começo do ano, passamos esse mês como dois estranhos que logo em seguida começaram a jogar juntos todas as madrugadas e a conversar bastante todos os dias, aqui iniciamos com uma amizade onde passávamos horas trocando ideia pra se conhecer melhor, e com apenas poucos dias nois dois ja estávamos falando bobagens e a xingar um ao outro como se agente se conhecesse a décadas e isso é muito incrível, porque me sentia confortável dms em estar com sua companhia falando diversas bobagens.`,
 itens: [
 ["Janeiro.jpg", "o primeiro açai agente nunca se esquece."],
 ["Janeiro1.jpg", "lembro como se fosse hoje, você desesperada, doida pra comer jujuba de madrugada com tudo fechado."],
-["Janeiro2.jpg", "nos dias seguintes não durou nem o farelo de açúcar da jujuba, por sorte c não comeu o pote tbm tlk."],
+["Janeiro2.jpg", "nois dias seguintes não durou nem o farelo de açúcar da jujuba, por sorte c não comeu o pote tbm tlk."],
 ["Janeiro3.webp", "primeira vez que vi o AINFREDUN E A LINDA.\nDOIS FOFUXOS."],
 ["Janeiro4.jpg", "esses dias eram mágicos, jogar com você e poder passar as madrugadas inteira juntos, so de me lembrar eu me emociono."],
 ["Janeiro5.jpg", "esses dias eram mágicos, jogar com você e poder passar as madrugadas inteira juntos, so de me lembrar eu me emociono."],
@@ -17,7 +17,7 @@ itens: [
 },
 {
 nome: "Fevereiro",
-texto: `Ahh Fevereiro, o mesmo que pra mim significa amor, por eu ter amado dms e não me arrepender de ter amado uma mulher tão incrível como você, o mês mas importante dos anos, logo depois de setembro mas ele ainda ta longe de chegar entao sai daqui setembro ainda não é sua vez toma 👊, uff, bom agora q xispei ele daqui, devo falar, cara que mês incrível, foi o mês que pedi você em namoro, o mês que tivemos nossa primeira call, nosso primeiro flerte, e nossa intimidade crescendo aos poucos, eu sou grato por tudo, e EU TE AMO DMS GURIA, SOU MUITO FELIZ DE SER TEU NAMORADO E DE TER CRIADO FORÇAS EM ME DECLARAR PRA VOCÊ💚💜💍.
+texto: `Ahh Fevereiro, o mês que pra mim significa amor, por eu ter amado dms e não me arrepender de ter amado uma mulher tão incrível como você, o mês mas importante dos anos, logo depois de setembro mas ele ainda ta longe de chegar entao sai daqui setembro ainda não é sua vez toma 👊, uff...bom agora que xispei ele daqui, devo falar, cara que mês incrível, foi o mês que pedi você em namoro, o mês que tivemos nossa primeira call, nosso primeiro flerte, e a nossa intimidade crescendo aos poucos, eu sou grato por tudo, e EU TE AMO DMS GURIA, SOU MUITO FELIZ DE SER TEU NAMORADO E DE TER CRIADO FORÇAS EM ME DECLARAR PRA VOCÊ💚💜💍.
 bom eu prometi que iria colocar uma aliança no teu dedo e eu vou comprir minha promessa, você vai ver que não sou um vey de 60 anos que nem vc me chama antigamente sua tchonga.`,
 itens: [
 ["Fevereiro1.webp", `lembro desse dia que agente foi jogar juntos o mapa la que os dois tinha q desenhar junto, agente ainda nem namorava e nesse dia quando agente saiu, tinha falado pra você que uma guria tinha me elogiado falando que era minha fã, quando vi que c xingou ela e vi que c demonstrou ciúmes por mim, eu fiquei pensando nisso por dias do tipo "ue porque ela ficou brava? Não me diga que ela ta com ciúmes de mim?😱" e talvez essa pequena demonstração de ciúmes, foi oque fez eu despertar, por ver isso e acabar desenvolvendo uma pequena esperança de você gostar de mim da mesma forma de como eu gostava de você, foi então talvez isso me deu um empurrãozinho.`],
