@@ -27,6 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // MOSTRAR UMA PÁGINA
     function mostrarPagina(id) {
 
+        // Pausar todas as músicas ao trocar de página
+document.querySelectorAll("audio").forEach(audio => {
+    audio.pause();
+});
+
         paginas.forEach(pagina => {
             pagina.classList.remove("visible");
         });
