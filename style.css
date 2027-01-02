@@ -240,7 +240,7 @@ button {
     margin-bottom: 30px;
 }
 
-.memory-category {
+.gallery-category {
     margin: 40px 0;
     padding: 25px 15px;
     background: #fff9ed80;
@@ -248,14 +248,14 @@ button {
     border-radius: 10px;
 }
 
-.memory-category h3 {
+.gallery-category h3 {
     font-family: 'Playfair Display', serif;
     font-size: 27px;
     color: var(--verde);
     margin-bottom: 8px;
 }
 
-.memory-category > p {
+.gallery-category > p {
     font-size: 18px;
     margin-bottom: 22px;
 }
@@ -465,12 +465,12 @@ button {
         height: 145px;
     }
 
-    .memory-category {
+    .gallery-category {
         padding: 18px 9px;
         margin: 25px 0;
     }
 
-    .memory-category h3 {
+    .gallery-category h3 {
         font-size: 23px;
     }
 
@@ -868,4 +868,38 @@ button {
 
 .music-card .music-description {
     overflow-wrap: anywhere;
+}
+
+/* AJUSTE FINAL DOS PLAYERS */
+
+.music-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.music-card audio {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+.music-card,
+.music-item {
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .music-item {
+        padding: 12px 8px;
+    }
+
+    .music-card {
+        padding: 12px 8px;
+    }
+
+    .music-card audio {
+        width: 100%;
+    }
 }
