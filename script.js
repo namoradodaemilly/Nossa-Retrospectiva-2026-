@@ -167,3 +167,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// EMOJIS FLUTUANTES 💚💜
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const areaEmojis = document.getElementById("emojisFlutuantes");
+
+    if (!areaEmojis) return;
+
+    const emojis = ["💚", "💜", "✨", "🕷️", "🌷", "💍"];
+
+    function criarEmoji() {
+
+        const emoji = document.createElement("span");
+
+        emoji.classList.add("emoji-flutuante");
+
+        emoji.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        emoji.style.left = Math.random() * 100 + "%";
+
+        emoji.style.fontSize =
+            (Math.random() * 15 + 14) + "px";
+
+        const duracao = Math.random() * 5 + 8;
+
+        emoji.style.animationDuration = duracao + "s";
+
+        areaEmojis.appendChild(emoji);
+
+        setTimeout(() => {
+            emoji.remove();
+        }, duracao * 1000);
+
+    }
+
+    setInterval(criarEmoji, 900);
+
+});
