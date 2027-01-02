@@ -845,3 +845,27 @@ button {
         height: 38px;
     }
 }
+
+/* CORREÇÃO DOS PLAYERS DE ÁUDIO */
+
+.music-item,
+.music-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.music-card {
+    overflow: hidden;
+}
+
+.music-card audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.music-card .music-description {
+    overflow-wrap: anywhere;
+}
